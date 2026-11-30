@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Aplikasi Web Member Sekali Pakai &amp; Panel Admin — Moh Fahri Ramadhan</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+        body { background: #090d16; color: #e2e8f0; padding: 24px 16px; line-height: 1.55; }
+        .wrap { max-width: 1020px; margin: 0 auto; }
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b, #0f172a);
+            border: 1px solid #4f46e5; border-radius: 14px; padding: 22px; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 1.42rem; color: #fff; margin-bottom: 6px; }
+        .hero p { color: #cbd5e1; font-size: 0.88rem; }
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+        .nav-btn { background: #111827; color: #cbd5e1; border: 1px solid #334155; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+        .nav-btn.active { background: #4f46e5; color: #fff; border-color: #6366f1; }
+        .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; margin-bottom: 18px; display: none; }
+        .card.active { display: block; }
+        .card h2 { font-size: 1.18rem; color: #a5b4fc; margin-bottom: 12px; }
+        label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+        input[type="text"], input[type="password"], textarea {
+            width: 100%; background: #020617; color: #f8fafc; border: 1px solid #334155;
+            border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.9rem;
+        }
+        .btn { background: #10b981; color: #022c22; font-weight: 800; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
+        .btn-blue { background: #3b82f6; color: #fff; }
+        .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; font-size: 0.8rem; }
+        .alert { padding: 11px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.86rem; font-weight: 600; display: none; }
+        .alert-ok { background: rgba(16,185,129,0.16); border: 1px solid #10b981; color: #6ee7b7; display: block; }
+        .alert-err { background: rgba(239,68,68,0.16); border: 1px solid #ef4444; color: #fca5a5; display: block; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+        .subbox { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.83rem; }
+        th, td { border: 1px solid #1e293b; padding: 9px 10px; text-align: left; vertical-align: middle; }
+        th { background: #1e293b; color: #f8fafc; }
+        .badge-active { background: rgba(16,185,129,0.2); color: #34d399; padding: 2px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+        .badge-used { background: rgba(239,68,68,0.2); color: #fca5a5; padding: 2px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; }
+        .thumb { max-width: 72px; max-height: 54px; border-radius: 6px; border: 1px solid #334155; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <h1>Prototipe Live: Aplikasi Web Member Sekali Pakai &amp; Dashboard Admin</h1>
+        <p>Demo interaktif sesuai spesifikasi proyek (Login Member terbitan Admin &rarr; Isi Form + Upload Gambar &rarr; Auto-Logout &amp; Hanguskan User ID agar tidak bisa dipakai ulang; Panel Admin melihat list data/gambar &amp; membuat User ID baru). <em>Seluruh alur dapat langsung Anda uji coba di bawah ini:</em></p>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-btn active" id="nav-member" onclick="switchView('member')">👤 Halaman Member (Login &rarr; Upload &rarr; Hangus)</button>
+        <button class="nav-btn" id="nav-admin" onclick="switchView('admin')">🔐 Halaman Admin (Terbitkan ID &amp; Lihat Data)</button>
+        <a href="../index.html" class="nav-btn" style="text-decoration:none;">⬅ Portofolio</a>
+    </div>
+
+    <!-- MEMBER VIEW -->
+    <div id="view-member" class="card active">
+        <div id="member-alert" class="alert"></div>
+
+        <div id="member-login-box">
+            <h2>Login Member (Gunakan Akun Terbitan Admin)</h2>
+            <p style="font-size:0.84rem;color:#94a3b8;margin-bottom:12px;">Coba login dengan akun bawaan aktif: User ID <code>MBR-101</code> | Password <code>tes123</code> (atau buat User ID baru di tab Admin).</p>
+            <label>User ID Member</label>
+            <input type="text" id="m-uid" value="MBR-101">
+            <label>Password</label>
+            <input type="password" id="m-pass" value="tes123">
+            <button class="btn" onclick="memberLogin()">Masuk sebagai Member</button>
+        </div>
+
+        <div id="member-form-box" style="display:none;">
+            <h2>Form Input Data &amp; Upload Gambar (Sesi Sekali Pakai — Akun: <span id="active-uid" style="color:#34d399;"></span>)</h2>
+            <label>Nama Lengkap / Judul Laporan</label>
+            <input type="text" id="f-nama" placeholder="Contoh: Laporan Kondisi Barang Gudang Blok B">
+            <label>Keterangan / Catatan</label>
+            <textarea id="f-catatan" rows="3" placeholder="Tuliskan detail data di sini..."></textarea>
+            <label>Upload Gambar (JPG / PNG)</label>
+            <input type="file" id="f-img" accept="image/*" style="margin-bottom:14px;color:#cbd5e1;">
+            <br>
+            <button class="btn" onclick="memberSubmit()">Kirim Data &amp; Otomatis Logout (Hanguskan ID)</button>
+        </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="view-admin" class="card">
+        <div id="admin-alert" class="alert"></div>
+
+        <div id="admin-login-box">
+            <h2>Login Admin</h2>
+            <p style="font-size:0.84rem;color:#94a3b8;margin-bottom:12px;">Akun demo Admin: Username <code>admin</code> | Password <code>admin123</code></p>
+            <label>Username Admin</label>
+            <input type="text" id="a-uid" value="admin">
+            <label>Password Admin</label>
+            <input type="password" id="a-pass" value="admin123">
+            <button class="btn btn-blue" onclick="adminLogin()">Masuk Dashboard Admin</button>
+        </div>
+
+        <div id="admin-dash-box" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                <h2 style="margin:0;">Dashboard Admin — Monitoring Data Upload &amp; Kelola User ID</h2>
+                <button class="btn btn-red" onclick="adminLogout()">Logout Admin</button>
+            </div>
+
+            <div class="grid-2">
+                <div class="subbox">
+                    <h3 style="color:#fff;font-size:1rem;margin-bottom:10px;">1. Buat User ID &amp; Password Member Baru</h3>
+                    <label>User ID Baru</label>
+                    <input type="text" id="new-uid" placeholder="Contoh: MBR-102">
+                    <label>Password Awal</label>
+                    <input type="text" id="new-pass" placeholder="Contoh: sandi99">
+                    <button class="btn" onclick="createMember()">+ Terbitkan Akun Member</button>
+                </div>
+                <div class="subbox">
+                    <h3 style="color:#fff;font-size:1rem;margin-bottom:10px;">2. Status Token User ID Member</h3>
+                    <table>
+                        <thead><tr><th>User ID</th><th>Password</th><th>Status Token</th></tr></thead>
+                        <tbody id="tbl-users"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subbox" style="margin-top:16px;">
+                <h3 style="color:#fff;font-size:1rem;margin-bottom:10px;">3. Halaman Utama Admin: List Data &amp; Gambar Inputan Member</h3>
+                <table>
+                    <thead><tr><th>Waktu</th><th>User ID</th><th>Nama / Judul</th><th>Catatan</th><th>Gambar</th></tr></thead>
+                    <tbody id="tbl-submissions"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var members = [
+    { uid: 'MBR-101', pass: 'tes123', used: false },
+    { uid: 'MBR-100', pass: 'demo00', used: true }
+];
+var submissions = [
+    { time: '30/11/2026 08:15', uid: 'MBR-100', nama: 'Pengecekan Stok Awal Shift 1', catatan: 'Kardus kemasan aman dan tersegel rapi.', img: '' }
+];
+var currentMember = null;
+
+function setAlert(id, msg, ok) {
+    var el = document.getElementById(id);
+    if (!msg) { el.className = 'alert'; el.innerText = ''; return; }
+    el.className = 'alert ' + (ok ? 'alert-ok' : 'alert-err');
+    el.innerText = msg;
+}
+function switchView(v) {
+    document.querySelectorAll('.card').forEach(function(c) { c.classList.remove('active'); });
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('view-' + v).classList.add('active');
+    document.getElementById('nav-' + v).classList.add('active');
+    if (v === 'admin') renderAdmin();
+}
+function memberLogin() {
+    var u = document.getElementById('m-uid').value.trim();
+    var p = document.getElementById('m-pass').value.trim();
+    var found = members.find(function(x) { return x.uid === u && x.pass === p; });
+    if (!found) {
+        setAlert('member-alert', '❌ User ID atau Password salah.', false);
+        return;
+    }
+    if (found.used) {
+        setAlert('member-alert', '⛔ Akses Ditolak: User ID "' + found.uid + '" sudah pernah dipakai submit dan otomatis hangus!', false);
+        return;
+    }
+    currentMember = found;
+    document.getElementById('active-uid').innerText = found.uid;
+    document.getElementById('member-login-box').style.display = 'none';
+    document.getElementById('member-form-box').style.display = 'block';
+    setAlert('member-alert', '✅ Login berhasil! Silakan isi form & upload gambar (hanya 1x kirim).', true);
+}
+function memberSubmit() {
+    var nama = document.getElementById('f-nama').value.trim();
+    var catatan = document.getElementById('f-catatan').value.trim();
+    var fileInput = document.getElementById('f-img');
+    if (!nama) {
+        setAlert('member-alert', '⚠️ Mohon isi kolom Nama / Judul terlebih dahulu.', false);
+        return;
+    }
+    function finalize(imgData) {
+        submissions.unshift({
+            time: new Date().toLocaleTimeString('id-ID'),
+            uid: currentMember.uid,
+            nama: nama,
+            catatan: catatan || '-',
+            img: imgData
+        });
+        currentMember.used = true;
+        var usedId = currentMember.uid;
+        currentMember = null;
+        document.getElementById('f-nama').value = '';
+        document.getElementById('f-catatan').value = '';
+        document.getElementById('f-img').value = '';
+        document.getElementById('member-form-box').style.display = 'none';
+        document.getElementById('member-login-box').style.display = 'block';
+        setAlert('member-alert', '✅ Data berhasil dikirim! Sesi otomatis LOGOUT dan User ID "' + usedId + '" kini HANGUS (coba login ulang dengan ID sama untuk menguji blokir otomatis).', true);
+    }
+    if (fileInput.files && fileInput.files[0]) {
+        var r = new FileReader();
+        r.onload = function(e) { finalize(e.target.result); };
+        r.readAsDataURL(fileInput.files[0]);
+    } else {
+        finalize('');
+    }
+}
+function adminLogin() {
+    var u = document.getElementById('a-uid').value.trim();
+    var p = document.getElementById('a-pass').value.trim();
+    if (u === 'admin' && p === 'admin123') {
+        document.getElementById('admin-login-box').style.display = 'none';
+        document.getElementById('admin-dash-box').style.display = 'block';
+        setAlert('admin-alert', '', true);
+        renderAdmin();
+    } else {
+        setAlert('admin-alert', '❌ Kredensial Admin salah (gunakan admin / admin123).', false);
+    }
+}
+function adminLogout() {
+    document.getElementById('admin-dash-box').style.display = 'none';
+    document.getElementById('admin-login-box').style.display = 'block';
+}
+function createMember() {
+    var u = document.getElementById('new-uid').value.trim();
+    var p = document.getElementById('new-pass').value.trim();
+    if (!u || !p) { setAlert('admin-alert', '⚠️ User ID dan Password wajib diisi.', false); return; }
+    if (members.some(function(x) { return x.uid === u; })) { setAlert('admin-alert', '⚠️ User ID sudah ada.', false); return; }
+    members.unshift({ uid: u, pass: p, used: false });
+    document.getElementById('new-uid').value = '';
+    document.getElementById('new-pass').value = '';
+    setAlert('admin-alert', '✅ Akun member sekali pakai "' + u + '" berhasil diterbitkan!', true);
+    renderAdmin();
+}
+function renderAdmin() {
+    document.getElementById('tbl-users').innerHTML = members.map(function(m) {
+        return '<tr><td><code>' + m.uid + '</code></td><td><code>' + m.pass + '</code></td><td>' +
+            (m.used ? '<span class="badge-used">Hangus / Sudah Terpakai</span>' : '<span class="badge-active">Aktif (Siap 1x Login)</span>') + '</td></tr>';
+    }).join('');
+    document.getElementById('tbl-submissions').innerHTML = submissions.map(function(s) {
+        var imgHtml = s.img ? '<img src="' + s.img + '" class="thumb">' : '<span style="color:#64748b;">(Contoh tanpa gambar)</span>';
+        return '<tr><td>' + s.time + '</td><td><code>' + s.uid + '</code></td><td>' + s.nama + '</td><td>' + s.catatan + '</td><td>' + imgHtml + '</td></tr>';
+    }).join('');
+}
+renderAdmin();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sampel Kerja Quality Control (QC) Modul SKB CPNS &amp; Audit Sumber Resmi — Moh Fahri Ramadhan</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+        body { background: #0b1120; color: #e2e8f0; padding: 26px 16px; line-height: 1.55; }
+        .wrap { max-width: 1120px; margin: 0 auto; }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155; border-left: 5px solid #10b981;
+            border-radius: 14px; padding: 24px 26px; margin-bottom: 22px;
+        }
+        .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .badge { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.3); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+        .hero h1 { font-size: 1.48rem; color: #f8fafc; margin-bottom: 6px; }
+        .hero p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
+        .btn { display: inline-block; background: #059669; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.84rem; padding: 8px 14px; border-radius: 8px; margin-right: 8px; border: none; cursor: pointer; }
+        .btn-sec { background: #1e293b; border: 1px solid #475569; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tab-btn { background: #111827; color: #94a3b8; border: 1px solid #1f2937; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+        .tab-btn.active { background: #10b981; color: #022c22; border-color: #10b981; }
+        .panel { display: none; background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 22px; margin-bottom: 20px; }
+        .panel.active { display: block; }
+        .panel h2 { color: #34d399; font-size: 1.15rem; margin-bottom: 10px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .stat { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
+        .stat .num { font-size: 1.35rem; font-weight: 800; color: #f8fafc; }
+        .stat .lbl { font-size: 0.78rem; color: #94a3b8; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 10px; }
+        th, td { border: 1px solid #1e293b; padding: 9px 11px; text-align: left; vertical-align: top; }
+        th { background: #1e293b; color: #f8fafc; }
+        td { background: #020617; color: #cbd5e1; }
+        .pill-ok { background: rgba(16,185,129,0.18); color: #34d399; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 0.76rem; display: inline-block; }
+        .pill-rev { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 0.76rem; display: inline-block; }
+        .pill-fail { background: rgba(239,68,68,0.18); color: #fca5a5; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 0.76rem; display: inline-block; }
+        code { background: #1e293b; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; font-family: Consolas, monospace; font-size: 0.8rem; }
+        select { background: #111827; color: #f8fafc; border: 1px solid #334155; padding: 6px 10px; border-radius: 6px; font-size: 0.83rem; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <div class="badges">
+            <span class="badge">Bagian A: Pelacakan PDF Sumber Resmi</span>
+            <span class="badge">Bagian B: Audit &amp; QC Modul SKB CPNS</span>
+            <span class="badge">Siap Google Sheets Tracker</span>
+        </div>
+        <h1>Simulasi Sistem Kerja Quality Control (QC) Modul SKB CPNS &amp; Kurasi Sumber Resmi</h1>
+        <p>Disusun oleh <strong>Moh Fahri Ramadhan</strong> sebagai contoh alur kerja teliti (pencarian regulasi/JDIH resmi, penamaan berkas terstruktur, pencocokan butir acak, hingga log catatan revisi spesifik per modul).</p>
+        <a href="../demos/sampel_soal_figural_cpns.html" class="btn">👁️ Lihat Sampel Soal CPNS Vektor SVG</a>
+        <a href="../files/CV_Fahri_Ramadhan_AI_Evaluator_dan_Rater.pdf" class="btn btn-sec">📥 Unduh CV QA &amp; Evaluator (PDF)</a>
+        <a href="../index.html" class="btn btn-sec">⬅ Portofolio Utama</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><div class="num">20 Formasi</div><div class="lbl">Target Batch 10 Hari Kerja</div></div>
+        <div class="stat"><div class="num">JDIH / Gov.id</div><div class="lbl">Prioritas Sumber Resmi Primer</div></div>
+        <div class="stat"><div class="num">100% Cek</div><div class="lbl">Validasi Bab, Variasi &amp; Sumber</div></div>
+        <div class="stat"><div class="num">Maks. 2x</div><div class="lbl">Putaran Revisi Terpantau Rapi</div></div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('bagian-a', this)">📁 Bagian A: Tracker PDF Sumber Kisi-Kisi SKB</button>
+        <button class="tab-btn" onclick="showTab('bagian-b', this)">🔍 Bagian B: Checklist QC Modul &amp; Catatan Revisi</button>
+    </div>
+
+    <div id="bagian-a" class="panel active">
+        <h2>Bagian A — Contoh Pelacakan &amp; Penamaan PDF Sumber Resmi (Google Sheets Style)</h2>
+        <div style="margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span style="font-size:0.84rem;color:#94a3b8;">Filter Formasi:</span>
+            <select id="filterFormasi" onchange="filterRows()">
+                <option value="ALL">Semua Contoh Formasi</option>
+                <option value="Analis Kebijakan Ahli Pertama">Analis Kebijakan Ahli Pertama</option>
+                <option value="Pranata Komputer Terampil">Pranata Komputer Terampil</option>
+                <option value="Auditor Ahli Pertama">Auditor Ahli Pertama</option>
+            </select>
+        </div>
+        <table id="tbl-sumber">
+            <thead>
+                <tr>
+                    <th>Formasi SKB</th>
+                    <th>Butir Kisi-Kisi Resmi</th>
+                    <th>Sumber Resmi Terverifikasi (.go.id / JDIH)</th>
+                    <th>Nama File PDF Rapi</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-f="Analis Kebijakan Ahli Pertama">
+                    <td><strong>Analis Kebijakan Ahli Pertama</strong></td>
+                    <td>Penyusunan &amp; evaluasi kebijakan publik berbasis bukti (UU Pembentukan Peraturan &amp; Pedoman KemenPANRB)</td>
+                    <td>JDIH KemenPANRB / BPK (<code>peraturan.bpk.go.id</code>): PermenPANRB No. 45/2014 &amp; UU No. 13/2022</td>
+                    <td><code>01_AK_01_PermenPANRB_45_2014_Pedoman_AK.pdf</code></td>
+                    <td><span class="pill-ok">PDF Resminya Lengkap</span></td>
+                </tr>
+                <tr data-f="Pranata Komputer Terampil">
+                    <td><strong>Pranata Komputer Terampil</strong></td>
+                    <td>Tata kelola Sistem Pemerintahan Berbasis Elektronik (SPBE), arsitektur data &amp; keamanan informasi</td>
+                    <td>JDIH Kemenkominfo / Setkab: Perpres No. 95/2018 (SPBE) &amp; Perpres No. 132/2022 (Arsitektur SPBE)</td>
+                    <td><code>02_PK_01_Perpres_95_2018_SPBE.pdf</code></td>
+                    <td><span class="pill-ok">PDF Resminya Lengkap</span></td>
+                </tr>
+                <tr data-f="Pranata Komputer Terampil">
+                    <td><strong>Pranata Komputer Terampil</strong></td>
+                    <td>Normalisasi basis data relasional &amp; penanganan error konektivitas jaringan lokal (butir teknis non-regulasi)</td>
+                    <td>Portal Edukasi Resmi Terkurasi (Modul Kemendikbudristek / Dokumentasi Teknis PostgreSQL &amp; IEEE)</td>
+                    <td><code>02_PK_04_Link_Sumber_Mandiri_Normalisasi_DB.txt</code></td>
+                    <td><span class="pill-rev">Sumber Belajar Mandiri</span></td>
+                </tr>
+                <tr data-f="Auditor Ahli Pertama">
+                    <td><strong>Auditor Ahli Pertama</strong></td>
+                    <td>Standar Audit Intern Pemerintah Indonesia (SAIPI) &amp; kode etik aparat pengawasan intern pemerintah</td>
+                    <td>JDIH BPKP / AAIPI (<code>jdih.bpkp.go.id</code>): Peraturan AAIPI Standar Audit Intern Pemerintah Indonesia</td>
+                    <td><code>03_AUD_01_SAIPI_AAIPI_Standar_Audit_Intern.pdf</code></td>
+                    <td><span class="pill-ok">PDF Resminya Lengkap</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="bagian-b" class="panel">
+        <h2>Bagian B — Contoh Hasil Pemeriksaan Kualitas (QC) Modul &amp; Verifikasi Revisi</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Formasi / Modul</th>
+                    <th>Cek Jumlah Bab &amp; Kedalaman Isi</th>
+                    <th>Cek Variasi Soal &amp; Opsi</th>
+                    <th>Spot-Check 3 Butir vs Sumber Resmi</th>
+                    <th>Catatan Revisi Spesifik (Actionable)</th>
+                    <th>Status QC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>01 — Analis Kebijakan Ahli Pertama</strong><br><small>Putaran QC #1</small></td>
+                    <td>6 Bab (memenuhi min. 5 bab), kedalaman teori cukup namun Bab 4 hanya 2 paragraf.</td>
+                    <td>20 soal; ditemukan 4 soal berpola hafalan identik dengan opsi D selalu paling panjang.</td>
+                    <td><strong>Butir #7 &amp; #14:</strong> Sesuai UU 13/2022.<br><strong>Butir #18:</strong> Masih merujuk PermenPANRB lama sebelum perubahan.</td>
+                    <td>1) Perluas studi kasus analisis dampak regulasi di Bab 4.<br>2) Ubah soal #4, #9, #12, #15 jadi studi kasus singkat &amp; samakan panjang opsi jawaban.<br>3) Perbarui dasar hukum soal #18 ke pasal terbaru di PDF sumber hal. 12.</td>
+                    <td><span class="pill-fail">Perlu Revisi #1</span></td>
+                </tr>
+                <tr>
+                    <td><strong>01 — Analis Kebijakan Ahli Pertama</strong><br><small>Verifikasi Revisi #1</small></td>
+                    <td>Bab 4 sudah dilengkapi 2 studi kasus kebijakan daerah &amp; tabel matriks.</td>
+                    <td>Seluruh 20 soal kini bervariasi (studi kasus, analisis langkah, pengecualian) &amp; panjang opsi seimbang.</td>
+                    <td><strong>Butir #3, #11, #18:</strong> 100% cocok kata &amp; pasal dengan PDF sumber JDIH.</td>
+                    <td>Semua catatan Putaran #1 sudah diperbaiki akurat. Siap diterbitkan / dibuatkan video belajar.</td>
+                    <td><span class="pill-ok">LOLOS QC FINAL</span></td>
+                </tr>
+                <tr>
+                    <td><strong>02 — Pranata Komputer Terampil</strong><br><small>Putaran QC #1</small></td>
+                    <td>7 Bab lengkap &amp; terstruktur sesuai kisi-kisi BKN.</td>
+                    <td>Variasi soal sangat baik (CLI, subnetting, keamanan SPBE, dan SQL query).</td>
+                    <td><strong>Butir #2, #9, #19:</strong> Akurat sesuai Perpres 95/2018 &amp; modul jaringan resmi.</td>
+                    <td>Minor: Typo pada penulisan port HTTPS di pembahasan soal #14 (tertulis 433, seharusnya 443). Perbaiki 1 angka saja.</td>
+                    <td><span class="pill-rev">Revisi Minor</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+function filterRows() {
+    var v = document.getElementById('filterFormasi').value;
+    document.querySelectorAll('#tbl-sumber tbody tr').forEach(function(tr) {
+        tr.style.display = (v === 'ALL' || tr.getAttribute('data-f') === v) ? '' : 'none';
+    });
+}
+</script>
+</body>
+</html>
